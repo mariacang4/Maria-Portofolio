@@ -397,6 +397,20 @@
     }
 
     /* Skills Pills */
+    .skills-groups {
+      display: grid;
+      gap: 24px;
+    }
+
+    .skills-group-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
     .skills {
       display: flex;
       flex-wrap: wrap;
@@ -826,21 +840,35 @@
   <section id="skills">
     <div class="section-header">
       <span class="section-label">Kompetensi Utama</span>
-      <h2>Skills & Tools</h2>
+      <h2>Skills &amp; Tools</h2>
     </div>
 
-    <div class="skills">
-      <div class="skill">UI Design</div>
-      <div class="skill">UX Research</div>
-      <div class="skill">Wireframing</div>
-      <div class="skill">Prototyping</div>
-      <div class="skill">User Flow</div>
-      <div class="skill">Design Thinking</div>
-      <div class="skill">Figma</div>
-      <div class="skill">Literature-Based Research</div>
-      <div class="skill">Research Writing</div>
-      <div class="skill">Analisis Data</div>
-      <div class="skill">Data Entry</div>
+    <div class="skills-groups">
+      <div>
+        <h3 class="skills-group-title">Skills</h3>
+        <div class="skills">
+          <div class="skill">UI Design</div>
+          <div class="skill">UX Research</div>
+          <div class="skill">Literature-Based Research</div>
+          <div class="skill">Analisis Data</div>
+          <div class="skill">Business Insight</div>
+          <div class="skill">Communication</div>
+          <div class="skill">Manajemen Operasional</div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="skills-group-title">Tools</h3>
+        <div class="skills">
+          <div class="skill">Microsoft Office</div>
+          <div class="skill">SQL</div>
+          <div class="skill">Tableau</div>
+          <div class="skill">Python</div>
+          <div class="skill">VS Code</div>
+          <div class="skill">Figma</div>
+          <div class="skill">Canva</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -854,10 +882,6 @@
       </p>
 
       <div class="social-links">
-        <a href="https://www.instagram.com/ilva_cang?igsh=MWlnMXpycmdzMnpx" target="_blank" class="social-item" title="Instagram">
-          <img src="Instagram-logo.png" alt="Instagram">
-        </a>
-
         <a href="https://www.linkedin.com/in/maria-goreti-godelivacang-3b6583323?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="social-item" title="LinkedIn">
           <img src="LinkedIn-Emblema.png" alt="LinkedIn">
         </a>
