@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Maria Goreti Godelivacang | UI/UX & Business Analyst Portfolio</title>
-  
+
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,7 +36,7 @@
 
     body {
       background-color: var(--bg-primary);
-      background-image: 
+      background-image:
         radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
         radial-gradient(circle at 85% 35%, rgba(129, 140, 248, 0.08) 0%, transparent 40%);
       color: var(--text-main);
@@ -53,19 +53,27 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(9, 13, 22, 0.8);
+      background: rgba(9, 13, 22, 0.82);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--card-border);
-      padding: 16px 24px;
+      padding: 14px 24px;
     }
 
-    nav {
+    .nav-container {
       max-width: 1120px;
       margin: 0 auto;
       display: flex;
+      align-items: center;
       justify-content: center;
-      gap: 24px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
       flex-wrap: wrap;
     }
 
@@ -97,6 +105,36 @@
 
     nav a:hover::after {
       width: 100%;
+    }
+
+    /* Language Toggle */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-indigo));
+      color: #090d16;
     }
 
     /* Hero Header */
@@ -573,7 +611,7 @@
     }
 
     @media (max-width: 600px) {
-      nav { gap: 16px; }
+      nav { gap: 14px; }
       header { padding: 60px 16px 40px; }
       section { padding: 50px 16px; }
     }
@@ -584,43 +622,50 @@
 
   <!-- Navigation Bar -->
   <div class="navbar">
-    <nav>
-      <a href="#about">About</a>
-      <a href="#uiux">Project UI/UX</a>
-      <a href="#competition">Competition</a>
-      <a href="#training">Pelatihan & Video</a>
-      <a href="#experience">Organisasi & Kerja</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <div class="nav-container">
+      <nav>
+        <a href="#about" data-i18n="nav_about">About</a>
+        <a href="#uiux" data-i18n="nav_uiux">Project UI/UX</a>
+        <a href="#competition" data-i18n="nav_competition">Competition</a>
+        <a href="#training" data-i18n="nav_training">Pelatihan &amp; Video</a>
+        <a href="#experience" data-i18n="nav_experience">Organisasi &amp; Kerja</a>
+        <a href="#skills" data-i18n="nav_skills">Skills</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="id">ID</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
   </div>
 
   <!-- Hero Header -->
   <header>
     <div class="profile-wrapper">
-      <img src="profil.png" alt="Foto Profil Maria Goreti Godelivacang" class="profile-img lightbox-trigger" />
+      <img src="profil.png" alt="Foto Profil Maria Goreti Godelivacang" data-alt-id="Foto Profil Maria Goreti Godelivacang" data-alt-en="Profile Photo of Maria Goreti Godelivacang" class="profile-img lightbox-trigger" />
     </div>
     <br>
-    <span class="badge-welcome">Welcome to My Portfolio</span>
+    <span class="badge-welcome" data-i18n="badge_welcome">Welcome to My Portfolio</span>
     <h1>Maria Goreti Godelivacang</h1>
-    <p class="subtitle">Mahasiswa Aktif — Universitas Siber Indonesia (2024 – Sekarang)</p>
-    <p class="edu-info">Program Studi S1 Bisnis Digital</p>
+    <p class="subtitle" data-i18n="hero_subtitle">Mahasiswa Aktif — Universitas Siber Indonesia (2024 – Sekarang)</p>
+    <p class="edu-info" data-i18n="hero_edu">Program Studi S1 Bisnis Digital</p>
 
     <div class="role-tags">
-      <span>UI/UX Designer</span>
-      <span>Business Analysis</span>
-      <span>Business Development</span>
-      <span>Manajemen Operasional</span>
+      <span data-i18n="role_1">UI/UX Designer</span>
+      <span data-i18n="role_2">Business Analysis</span>
+      <span data-i18n="role_3">Business Development</span>
+      <span data-i18n="role_4">Manajemen Operasional</span>
     </div>
   </header>
 
   <!-- About Section -->
   <section id="about">
     <div class="section-header">
-      <span class="section-label">Profil Singkat</span>
-      <h2>Tentang Saya</h2>
+      <span class="section-label" data-i18n="about_label">Profil Singkat</span>
+      <h2 data-i18n="about_title">Tentang Saya</h2>
     </div>
-    <div class="about-card">
+    <div class="about-card" data-i18n="about_body">
       Mahasiswa Bisnis Digital di Universitas Siber Indonesia yang memiliki ketertarikan pada bidang bisnis, teknologi, dan solusi berbasis data. Melalui proyek akademik, pembelajaran mandiri, dan kompetisi bisnis, saya terus mengembangkan kemampuan analitis, pemecahan masalah, dan komunikasi sekaligus memperluas pemahaman mengenai proses bisnis. Saya tertarik mengeksplorasi bagaimana teknologi dan strategi bisnis dapat membantu mengatasi tantangan, meningkatkan proses, serta menciptakan solusi yang bermanfaat.
     </div>
   </section>
@@ -628,43 +673,43 @@
   <!-- UI/UX Projects Section -->
   <section id="uiux">
     <div class="section-header">
-      <span class="section-label">Karya & Eksplorasi Desain</span>
-      <h2>Project UI / UX</h2>
+      <span class="section-label" data-i18n="uiux_label">Karya &amp; Eksplorasi Desain</span>
+      <h2 data-i18n="uiux_title">Project UI / UX</h2>
     </div>
 
     <div class="grid">
       <div class="card">
         <div class="card-img-wrap">
-          <img src="Aplikasi Agrylink 1.png" alt="Aplikasi Agrylink" class="lightbox-trigger">
+          <img src="Aplikasi Agrylink 1.png" alt="Aplikasi Agrylink" data-alt-id="Aplikasi Agrylink" data-alt-en="Agrylink Mobile App" class="lightbox-trigger">
         </div>
-        <h3>Mobile App UI Design — Agrylink</h3>
-        <p>
+        <h3 data-i18n="agrylink_title">Mobile App UI Design — Agrylink</h3>
+        <p data-i18n="agrylink_desc">
           Proyek desain UI/UX akademik yang berfokus pada pengembangan prototipe marketplace digital untuk sektor pertanian guna mengatasi keterbatasan transparansi harga pasar, kendala distribusi, dan akses informasi. Dirancang menggunakan Figma dengan fitur transaksi produk, harga pasar, pembaruan cuaca, peta, serta dashboard pengguna.
         </p>
-        <a href="https://www.figma.com/proto/mkI82tyEQeSdO7WuX3kMvG/Aplikasi-Agrylink-1?node-id=10-79&p=f&t=PuCuohzDLnFIaAIn-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A2" target="_blank" class="btn-figma">
+        <a href="https://www.figma.com/proto/mkI82tyEQeSdO7WuX3kMvG/Aplikasi-Agrylink-1?node-id=10-79&p=f&t=PuCuohzDLnFIaAIn-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A2" target="_blank" class="btn-figma" data-i18n="btn_figma">
           Lihat Prototype Figma &rarr;
         </a>
       </div>
 
       <div class="card">
         <div class="card-img-wrap">
-          <img src="aplikasi GYM.png" alt="Aplikasi Gym" class="lightbox-trigger">
+          <img src="aplikasi GYM.png" alt="Aplikasi Gym" data-alt-id="Aplikasi Gym" data-alt-en="Fitness & Gym App" class="lightbox-trigger">
         </div>
-        <h3>Mobile App UI Design — Fitness & Gym</h3>
-        <p>
+        <h3 data-i18n="gym_title">Mobile App UI Design — Fitness &amp; Gym</h3>
+        <p data-i18n="gym_desc">
           Proyek UI/UX dalam tahap pengembangan yang berfokus pada pembuatan prototipe aplikasi mobile untuk aktivitas gym. Mengeksplorasi komposisi tata letak, hierarki visual, dan struktur informasi untuk menciptakan pengalaman pengguna yang jelas serta intuitif dengan navigasi interaktif antarlayar di Figma.
         </p>
-        <a href="https://www.figma.com/proto/hQU2OB0aCDqIJqYIgxQxLp/aplikasi-GYM?node-id=3-23&t=rSifRu8fHrivj04Q-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A2" target="_blank" class="btn-figma">
+        <a href="https://www.figma.com/proto/hQU2OB0aCDqIJqYIgxQxLp/aplikasi-GYM?node-id=3-23&t=rSifRu8fHrivj04Q-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2%3A2" target="_blank" class="btn-figma" data-i18n="btn_figma">
           Lihat Prototype Figma &rarr;
         </a>
       </div>
 
       <div class="card">
         <div class="card-img-wrap">
-          <img src="Aplikasi Marketplace Petani.png" alt="Dashboard Marketplace Petani" class="lightbox-trigger">
+          <img src="Aplikasi Marketplace Petani.png" alt="Dashboard Marketplace Petani" data-alt-id="Dashboard Marketplace Petani" data-alt-en="Farmer Marketplace Dashboard" class="lightbox-trigger">
         </div>
-        <h3>Dashboard UI (On Going)</h3>
-        <p>
+        <h3 data-i18n="dash_title">Dashboard UI (On Going)</h3>
+        <p data-i18n="dash_desc">
           Prototype dashboard yang sedang dikembangkan dengan fokus pada penyusunan wireframe, alur pengguna (user flow), serta pengujian konsep antarmuka untuk pemantauan ekosistem distribusi.
         </p>
       </div>
@@ -674,47 +719,47 @@
   <!-- Competition Section -->
   <section id="competition">
     <div class="section-header">
-      <span class="section-label">Prestasi & Karya Ilmiah</span>
-      <h2>Project Kompetisi</h2>
+      <span class="section-label" data-i18n="comp_label">Prestasi &amp; Karya Ilmiah</span>
+      <h2 data-i18n="comp_title">Project Kompetisi</h2>
     </div>
 
     <div class="grid">
       <div class="card">
         <div class="card-img-wrap">
-          <img src="LOMBA PIMNAS.png" alt="Lomba Essay Nasional" class="lightbox-trigger">
+          <img src="LOMBA PIMNAS.png" alt="Lomba Essay Nasional" data-alt-id="Lomba Essay Nasional" data-alt-en="National Essay Competition" class="lightbox-trigger">
         </div>
-        <h3>Lomba Essay Nasional</h3>
-        <p>
+        <h3 data-i18n="essay_title">Lomba Essay Nasional</h3>
+        <p data-i18n="essay_desc">
           Karya tulis berjudul <em>"Transformasi Ekonomi sebagai Arah Kebijakan Pembangunan Nasional melalui Penguatan Ekonomi Kreatif dan Ekonomi Digital Berbasis Kreativitas dan Inovasi"</em>.
         </p>
       </div>
 
       <div class="card">
         <div class="card-img-wrap">
-          <img src="PKM-GFT.png" alt="Project PKM-GFT" class="lightbox-trigger">
+          <img src="PKM-GFT.png" alt="Project PKM-GFT" data-alt-id="Project PKM-GFT" data-alt-en="PKM-GFT Project" class="lightbox-trigger">
         </div>
-        <h3>Project PKM-GFT</h3>
-        <p>
+        <h3 data-i18n="pkm_title">Project PKM-GFT</h3>
+        <p data-i18n="pkm_desc">
           Program Kreativitas Mahasiswa bidang Gagasan Futuristik Tertulis (PKM-GFT) yang berfokus pada perancangan konsep serta gagasan inovatif jangka panjang untuk solusi masa depan.
         </p>
       </div>
 
       <div class="card">
         <div class="card-img-wrap">
-          <img src="KOMPETISI KAI INNOVATION.png" alt="Kompetisi KAI Innovation" class="lightbox-trigger">
+          <img src="KOMPETISI KAI INNOVATION.png" alt="Kompetisi KAI Innovation" data-alt-id="Kompetisi KAI Innovation" data-alt-en="KAI Innovation Competition" class="lightbox-trigger">
         </div>
-        <h3>Kompetisi KAI Innovation</h3>
-        <p>
+        <h3 data-i18n="kai_title">Kompetisi KAI Innovation</h3>
+        <p data-i18n="kai_desc">
           Kompetisi business plan bersama tim mewakili kampus dengan fokus pada pengembangan model bisnis serta inovasi layanan transportasi yang inklusif dan cerdas.
         </p>
       </div>
 
       <div class="card">
         <div class="card-img-wrap">
-          <img src="BPC-TDC.png" alt="Business Plan Competition TDC" class="lightbox-trigger">
+          <img src="BPC-TDC.png" alt="Business Plan Competition TDC" data-alt-id="Business Plan Competition TDC" data-alt-en="Business Plan Competition (TDC)" class="lightbox-trigger">
         </div>
-        <h3>Business Plan Competition (TDC)</h3>
-        <p>
+        <h3 data-i18n="tdc_title">Business Plan Competition (TDC)</h3>
+        <p data-i18n="tdc_desc">
           Berpartisipasi aktif dalam kompetisi perencanaan bisnis (Business Plan Competition) yang diselenggarakan oleh TDC dengan menyusun strategi model bisnis dan analisis kelayakan usaha.
         </p>
       </div>
@@ -724,18 +769,18 @@
   <!-- Training & YouTube Documentation Section -->
   <section id="training">
     <div class="section-header">
-      <span class="section-label">Pelatihan & Bukti Dokumentasi</span>
-      <h2>Project Pelatihan — Microsoft Elevate</h2>
+      <span class="section-label" data-i18n="train_label">Pelatihan &amp; Bukti Dokumentasi</span>
+      <h2 data-i18n="train_title">Project Pelatihan — Microsoft Elevate</h2>
     </div>
 
     <div class="training-showcase">
       <div class="card">
         <div class="card-img-wrap">
-          <img src="pelatihan dicoding.png" alt="Offline Workshop Training #2 - Microsoft Elevate" class="lightbox-trigger">
+          <img src="pelatihan dicoding.png" alt="Offline Workshop Training #2 - Microsoft Elevate" data-alt-id="Offline Workshop Training #2 - Microsoft Elevate" data-alt-en="Offline Workshop Training #2 - Microsoft Elevate" class="lightbox-trigger">
         </div>
-        <span class="meta-tag">OFFLINE WORKSHOP TRAINING #2</span>
+        <span class="meta-tag" data-i18n="train_tag">OFFLINE WORKSHOP TRAINING #2</span>
         <h3>Microsoft Elevate</h3>
-        <p>
+        <p data-i18n="train_desc">
           Proyek dan sesi pelatihan luring (offline workshop training #2) bersama Microsoft Elevate yang berfokus pada praktik langsung pemanfaatan teknologi digital, produktivitas, dan pendekatan solusi berbasis teknologi untuk kebutuhan bisnis dan analisis.
         </p>
       </div>
@@ -750,8 +795,8 @@
           </iframe>
         </div>
         <div class="video-footer-bar">
-          <span>Bukti Dokumentasi Video (YouTube)</span>
-          <a href="https://youtu.be/6gOpLyWy2fE?si=U1EZfBaMFuYzT0cZ" target="_blank" class="btn-figma">
+          <span data-i18n="video_caption">Bukti Dokumentasi Video (YouTube)</span>
+          <a href="https://youtu.be/6gOpLyWy2fE?si=U1EZfBaMFuYzT0cZ" target="_blank" class="btn-figma" data-i18n="btn_youtube">
             Buka di YouTube &rarr;
           </a>
         </div>
@@ -762,75 +807,75 @@
   <!-- Experience Section -->
   <section id="experience">
     <div class="section-header">
-      <span class="section-label">Rekam Jejak & Kontribusi</span>
-      <h2>Pengalaman Kerja, Organisasi & Kegiatan</h2>
+      <span class="section-label" data-i18n="exp_label">Rekam Jejak &amp; Kontribusi</span>
+      <h2 data-i18n="exp_title">Pengalaman Kerja, Organisasi &amp; Kegiatan</h2>
     </div>
 
     <div class="grid">
       <div class="card">
-        <h3>Part-Time Instructor – PT. Ame Art Education</h3>
-        <p>
+        <h3 data-i18n="exp1_title">Part-Time Instructor – PT. Ame Art Education</h3>
+        <p data-i18n="exp1_desc">
           Mengajar desain grafis serta menjadi instruktur akademik pada Presenter Club. Melatih kemampuan komunikasi publik, penyampaian materi terstruktur, serta keterampilan mengajar secara profesional.
         </p>
         <div class="gallery">
-          <img src="part time 1.png" alt="Part-Time Instructor — Dokumentasi 1" class="lightbox-trigger">
-          <img src="part time 2.png" alt="Part-Time Instructor — Dokumentasi 2" class="lightbox-trigger">
-          <img src="part time 3.png" alt="Part-Time Instructor — Dokumentasi 3" class="lightbox-trigger">
+          <img src="part time 1.png" alt="Part-Time Instructor — Dokumentasi 1" data-alt-id="Part-Time Instructor — Dokumentasi 1" data-alt-en="Part-Time Instructor — Documentation 1" class="lightbox-trigger">
+          <img src="part time 2.png" alt="Part-Time Instructor — Dokumentasi 2" data-alt-id="Part-Time Instructor — Dokumentasi 2" data-alt-en="Part-Time Instructor — Documentation 2" class="lightbox-trigger">
+          <img src="part time 3.png" alt="Part-Time Instructor — Dokumentasi 3" data-alt-id="Part-Time Instructor — Dokumentasi 3" data-alt-en="Part-Time Instructor — Documentation 3" class="lightbox-trigger">
         </div>
       </div>
 
       <div class="card">
         <h3>UKM English Growth</h3>
-        <p>
+        <p data-i18n="exp2_desc">
           Aktif sebagai anggota divisi Material and Development serta menjabat sebagai Kepala Divisi Media dan Desain pada tahun 2025. Mengembangkan kepemimpinan, komunikasi, dan manajemen konten visual.
         </p>
         <div class="gallery">
-          <img src="Ukm english 1.png" alt="UKM English Growth — Dokumentasi 1" class="lightbox-trigger">
-          <img src="ukm english club 2.png" alt="UKM English Growth — Dokumentasi 2" class="lightbox-trigger">
-          <img src="ukm english club 3.png" alt="UKM English Growth — Dokumentasi 3" class="lightbox-trigger">
+          <img src="Ukm english 1.png" alt="UKM English Growth — Dokumentasi 1" data-alt-id="UKM English Growth — Dokumentasi 1" data-alt-en="UKM English Growth — Documentation 1" class="lightbox-trigger">
+          <img src="ukm english club 2.png" alt="UKM English Growth — Dokumentasi 2" data-alt-id="UKM English Growth — Dokumentasi 2" data-alt-en="UKM English Growth — Documentation 2" class="lightbox-trigger">
+          <img src="ukm english club 3.png" alt="UKM English Growth — Dokumentasi 3" data-alt-id="UKM English Growth — Dokumentasi 3" data-alt-en="UKM English Growth — Documentation 3" class="lightbox-trigger">
         </div>
       </div>
 
       <div class="card">
         <h3>UKM Growpreneur</h3>
-        <p>
+        <p data-i18n="exp3_desc">
           Berpartisipasi aktif dalam UKM Growpreneur yang berfokus pada pengembangan jiwa kewirausahaan, kreativitas perencanaan bisnis, serta kolaborasi program kerja tim.
         </p>
         <div class="gallery">
-          <img src="UKM KWU.png" alt="UKM Growpreneur — Dokumentasi" class="lightbox-trigger">
+          <img src="UKM KWU.png" alt="UKM Growpreneur — Dokumentasi" data-alt-id="UKM Growpreneur — Dokumentasi" data-alt-en="UKM Growpreneur — Documentation" class="lightbox-trigger">
         </div>
       </div>
 
       <div class="card">
-        <h3>Komunitas Dicoding Indonesia</h3>
-        <p>
+        <h3 data-i18n="exp4_title">Komunitas Dicoding Indonesia</h3>
+        <p data-i18n="exp4_desc">
           Terlibat dalam ekosistem belajar teknologi Dicoding Indonesia untuk memperdalam pemahaman di bidang teknologi digital, pengembangan produk, dan memperluas jejaring industri.
         </p>
         <div class="gallery">
-          <img src="dicoding 2.png" alt="Komunitas Dicoding Indonesia — Dokumentasi 1" class="lightbox-trigger">
-          <img src="Dicoding 1.png" alt="Komunitas Dicoding Indonesia — Dokumentasi 2" class="lightbox-trigger">
+          <img src="dicoding 2.png" alt="Komunitas Dicoding Indonesia — Dokumentasi 1" data-alt-id="Komunitas Dicoding Indonesia — Dokumentasi 1" data-alt-en="Dicoding Indonesia Community — Documentation 1" class="lightbox-trigger">
+          <img src="Dicoding 1.png" alt="Komunitas Dicoding Indonesia — Dokumentasi 2" data-alt-id="Komunitas Dicoding Indonesia — Dokumentasi 2" data-alt-en="Dicoding Indonesia Community — Documentation 2" class="lightbox-trigger">
         </div>
       </div>
 
       <div class="card">
-        <h3>Volunteer Kampus</h3>
-        <p>
+        <h3 data-i18n="exp5_title">Volunteer Kampus</h3>
+        <p data-i18n="exp5_desc">
           Terlibat dalam berbagai kegiatan kerelawanan kampus yang mengasah kemampuan komunikasi interpersonal, adaptasi di lingkungan dinamis, serta kerja sama tim dalam kegiatan akademik dan sosial.
         </p>
         <div class="gallery">
-          <img src="volunteer 2.png" alt="Volunteer Kampus — Dokumentasi 1" class="lightbox-trigger">
-          <img src="volunter 1.png" alt="Volunteer Kampus — Dokumentasi 2" class="lightbox-trigger">
+          <img src="volunteer 2.png" alt="Volunteer Kampus — Dokumentasi 1" data-alt-id="Volunteer Kampus — Dokumentasi 1" data-alt-en="Campus Volunteer — Documentation 1" class="lightbox-trigger">
+          <img src="volunter 1.png" alt="Volunteer Kampus — Dokumentasi 2" data-alt-id="Volunteer Kampus — Dokumentasi 2" data-alt-en="Campus Volunteer — Documentation 2" class="lightbox-trigger">
         </div>
       </div>
 
       <div class="card">
-        <h3>Kepanitiaan Kegiatan Kampus</h3>
-        <p>
+        <h3 data-i18n="exp6_title">Kepanitiaan Kegiatan Kampus</h3>
+        <p data-i18n="exp6_desc">
           Berpartisipasi dalam kepanitiaan beragam acara kampus yang melatih kemampuan koordinasi lintas divisi, manajemen operasional acara, dan eksekusi kegiatan.
         </p>
         <div class="gallery">
-          <img src="kepanitiaan 2.png" alt="Kepanitiaan Kegiatan Kampus — Dokumentasi 1" class="lightbox-trigger">
-          <img src="kepanitian 1.png" alt="Kepanitiaan Kegiatan Kampus — Dokumentasi 2" class="lightbox-trigger">
+          <img src="kepanitiaan 2.png" alt="Kepanitiaan Kegiatan Kampus — Dokumentasi 1" data-alt-id="Kepanitiaan Kegiatan Kampus — Dokumentasi 1" data-alt-en="Campus Event Committee — Documentation 1" class="lightbox-trigger">
+          <img src="kepanitian 1.png" alt="Kepanitiaan Kegiatan Kampus — Dokumentasi 2" data-alt-id="Kepanitiaan Kegiatan Kampus — Dokumentasi 2" data-alt-en="Campus Event Committee — Documentation 2" class="lightbox-trigger">
         </div>
       </div>
     </div>
@@ -839,26 +884,26 @@
   <!-- Skills Section -->
   <section id="skills">
     <div class="section-header">
-      <span class="section-label">Kompetensi Utama</span>
-      <h2>Skills &amp; Tools</h2>
+      <span class="section-label" data-i18n="skills_label">Kompetensi Utama</span>
+      <h2 data-i18n="skills_title">Skills &amp; Tools</h2>
     </div>
 
     <div class="skills-groups">
       <div>
-        <h3 class="skills-group-title">Skills</h3>
+        <h3 class="skills-group-title" data-i18n="skills_group_title">Skills</h3>
         <div class="skills">
           <div class="skill">UI Design</div>
           <div class="skill">UX Research</div>
           <div class="skill">Literature-Based Research</div>
-          <div class="skill">Analisis Data</div>
+          <div class="skill" data-i18n="skill_data_analysis">Analisis Data</div>
           <div class="skill">Business Insight</div>
           <div class="skill">Communication</div>
-          <div class="skill">Manajemen Operasional</div>
+          <div class="skill" data-i18n="skill_ops">Manajemen Operasional</div>
         </div>
       </div>
 
       <div>
-        <h3 class="skills-group-title">Tools</h3>
+        <h3 class="skills-group-title" data-i18n="tools_group_title">Tools</h3>
         <div class="skills">
           <div class="skill">Microsoft Office</div>
           <div class="skill">SQL</div>
@@ -875,9 +920,9 @@
   <!-- Contact Section -->
   <section id="contact">
     <div class="contact-box">
-      <span class="section-label">Mari Terhubung</span>
-      <h2>Contact</h2>
-      <p style="color: var(--text-muted); max-width: 500px; margin: 10px auto 0;">
+      <span class="section-label" data-i18n="contact_label">Mari Terhubung</span>
+      <h2 data-i18n="contact_title">Contact</h2>
+      <p style="color: var(--text-muted); max-width: 500px; margin: 10px auto 0;" data-i18n="contact_desc">
         Terbuka untuk diskusi proyek UI/UX, analisis bisnis, kolaborasi riset, maupun peluang magang.
       </p>
 
@@ -905,20 +950,204 @@
   </div>
 
   <footer>
-    <p>© 2026 Maria Goreti Godelivacang. All rights reserved.</p>
+    <p data-i18n="footer_text">&copy; 2026 Maria Goreti Godelivacang. All rights reserved.</p>
   </footer>
 
   <script>
     (function () {
+      const translations = {
+        id: {
+          page_title: 'Maria Goreti Godelivacang | UI/UX & Business Analyst Portfolio',
+          nav_about: 'About',
+          nav_uiux: 'Project UI/UX',
+          nav_competition: 'Competition',
+          nav_training: 'Pelatihan & Video',
+          nav_experience: 'Organisasi & Kerja',
+          nav_skills: 'Skills',
+          nav_contact: 'Contact',
+          badge_welcome: 'Welcome to My Portfolio',
+          hero_subtitle: 'Mahasiswa Aktif — Universitas Siber Indonesia (2024 – Sekarang)',
+          hero_edu: 'Program Studi S1 Bisnis Digital',
+          role_1: 'UI/UX Designer',
+          role_2: 'Business Analysis',
+          role_3: 'Business Development',
+          role_4: 'Manajemen Operasional',
+          about_label: 'Profil Singkat',
+          about_title: 'Tentang Saya',
+          about_body: 'Mahasiswa Bisnis Digital di Universitas Siber Indonesia yang memiliki ketertarikan pada bidang bisnis, teknologi, dan solusi berbasis data. Melalui proyek akademik, pembelajaran mandiri, dan kompetisi bisnis, saya terus mengembangkan kemampuan analitis, pemecahan masalah, dan komunikasi sekaligus memperluas pemahaman mengenai proses bisnis. Saya tertarik mengeksplorasi bagaimana teknologi dan strategi bisnis dapat membantu mengatasi tantangan, meningkatkan proses, serta menciptakan solusi yang bermanfaat.',
+          uiux_label: 'Karya & Eksplorasi Desain',
+          uiux_title: 'Project UI / UX',
+          agrylink_title: 'Mobile App UI Design — Agrylink',
+          agrylink_desc: 'Proyek desain UI/UX akademik yang berfokus pada pengembangan prototipe marketplace digital untuk sektor pertanian guna mengatasi keterbatasan transparansi harga pasar, kendala distribusi, dan akses informasi. Dirancang menggunakan Figma dengan fitur transaksi produk, harga pasar, pembaruan cuaca, peta, serta dashboard pengguna.',
+          gym_title: 'Mobile App UI Design — Fitness & Gym',
+          gym_desc: 'Proyek UI/UX dalam tahap pengembangan yang berfokus pada pembuatan prototipe aplikasi mobile untuk aktivitas gym. Mengeksplorasi komposisi tata letak, hierarki visual, dan struktur informasi untuk menciptakan pengalaman pengguna yang jelas serta intuitif dengan navigasi interaktif antarlayar di Figma.',
+          dash_title: 'Dashboard UI (On Going)',
+          dash_desc: 'Prototype dashboard yang sedang dikembangkan dengan fokus pada penyusunan wireframe, alur pengguna (user flow), serta pengujian konsep antarmuka untuk pemantauan ekosistem distribusi.',
+          btn_figma: 'Lihat Prototype Figma &rarr;',
+          comp_label: 'Prestasi & Karya Ilmiah',
+          comp_title: 'Project Kompetisi',
+          essay_title: 'Lomba Essay Nasional',
+          essay_desc: 'Karya tulis berjudul <em>"Transformasi Ekonomi sebagai Arah Kebijakan Pembangunan Nasional melalui Penguatan Ekonomi Kreatif dan Ekonomi Digital Berbasis Kreativitas dan Inovasi"</em>.',
+          pkm_title: 'Project PKM-GFT',
+          pkm_desc: 'Program Kreativitas Mahasiswa bidang Gagasan Futuristik Tertulis (PKM-GFT) yang berfokus pada perancangan konsep serta gagasan inovatif jangka panjang untuk solusi masa depan.',
+          kai_title: 'Kompetisi KAI Innovation',
+          kai_desc: 'Kompetisi business plan bersama tim mewakili kampus dengan fokus pada pengembangan model bisnis serta inovasi layanan transportasi yang inklusif dan cerdas.',
+          tdc_title: 'Business Plan Competition (TDC)',
+          tdc_desc: 'Berpartisipasi aktif dalam kompetisi perencanaan bisnis (Business Plan Competition) yang diselenggarakan oleh TDC dengan menyusun strategi model bisnis dan analisis kelayakan usaha.',
+          train_label: 'Pelatihan & Bukti Dokumentasi',
+          train_title: 'Project Pelatihan — Microsoft Elevate',
+          train_tag: 'OFFLINE WORKSHOP TRAINING #2',
+          train_desc: 'Proyek dan sesi pelatihan luring (offline workshop training #2) bersama Microsoft Elevate yang berfokus pada praktik langsung pemanfaatan teknologi digital, produktivitas, dan pendekatan solusi berbasis teknologi untuk kebutuhan bisnis dan analisis.',
+          video_caption: 'Bukti Dokumentasi Video (YouTube)',
+          btn_youtube: 'Buka di YouTube &rarr;',
+          exp_label: 'Rekam Jejak & Kontribusi',
+          exp_title: 'Pengalaman Kerja, Organisasi & Kegiatan',
+          exp1_title: 'Part-Time Instructor – PT. Ame Art Education',
+          exp1_desc: 'Mengajar desain grafis serta menjadi instruktur akademik pada Presenter Club. Melatih kemampuan komunikasi publik, penyampaian materi terstruktur, serta keterampilan mengajar secara profesional.',
+          exp2_desc: 'Aktif sebagai anggota divisi Material and Development serta menjabat sebagai Kepala Divisi Media dan Desain pada tahun 2025. Mengembangkan kepemimpinan, komunikasi, dan manajemen konten visual.',
+          exp3_desc: 'Berpartisipasi aktif dalam UKM Growpreneur yang berfokus pada pengembangan jiwa kewirausahaan, kreativitas perencanaan bisnis, serta kolaborasi program kerja tim.',
+          exp4_title: 'Komunitas Dicoding Indonesia',
+          exp4_desc: 'Terlibat dalam ekosistem belajar teknologi Dicoding Indonesia untuk memperdalam pemahaman di bidang teknologi digital, pengembangan produk, dan memperluas jejaring industri.',
+          exp5_title: 'Volunteer Kampus',
+          exp5_desc: 'Terlibat dalam berbagai kegiatan kerelawanan kampus yang mengasah kemampuan komunikasi interpersonal, adaptasi di lingkungan dinamis, serta kerja sama tim dalam kegiatan akademik dan sosial.',
+          exp6_title: 'Kepanitiaan Kegiatan Kampus',
+          exp6_desc: 'Berpartisipasi dalam kepanitiaan beragam acara kampus yang melatih kemampuan koordinasi lintas divisi, manajemen operasional acara, dan eksekusi kegiatan.',
+          skills_label: 'Kompetensi Utama',
+          skills_title: 'Skills & Tools',
+          skills_group_title: 'Skills',
+          tools_group_title: 'Tools',
+          skill_data_analysis: 'Analisis Data',
+          skill_ops: 'Manajemen Operasional',
+          contact_label: 'Mari Terhubung',
+          contact_title: 'Contact',
+          contact_desc: 'Terbuka untuk diskusi proyek UI/UX, analisis bisnis, kolaborasi riset, maupun peluang magang.',
+          footer_text: '&copy; 2026 Maria Goreti Godelivacang. All rights reserved.',
+          close_aria: 'Tutup pratinjau'
+        },
+        en: {
+          page_title: 'Maria Goreti Godelivacang | UI/UX & Business Analyst Portfolio',
+          nav_about: 'About',
+          nav_uiux: 'UI/UX Projects',
+          nav_competition: 'Competitions',
+          nav_training: 'Training & Video',
+          nav_experience: 'Experience & Orgs',
+          nav_skills: 'Skills',
+          nav_contact: 'Contact',
+          badge_welcome: 'Welcome to My Portfolio',
+          hero_subtitle: 'Active Undergraduate — Universitas Siber Indonesia (2024 – Present)',
+          hero_edu: 'B.Sc. in Digital Business',
+          role_1: 'UI/UX Designer',
+          role_2: 'Business Analysis',
+          role_3: 'Business Development',
+          role_4: 'Operations Management',
+          about_label: 'Short Profile',
+          about_title: 'About Me',
+          about_body: 'Digital Business student at Universitas Siber Indonesia with a strong interest in business, technology, and data-driven solutions. Through academic projects, self-paced learning, and business competitions, I continue to build analytical, problem-solving, and communication skills while deepening my understanding of business processes. I am eager to explore how technology and business strategy can solve challenges, improve workflows, and create meaningful impact.',
+          uiux_label: 'Work & Design Exploration',
+          uiux_title: 'UI / UX Projects',
+          agrylink_title: 'Mobile App UI Design — Agrylink',
+          agrylink_desc: 'Academic UI/UX design project focused on a digital marketplace prototype for agriculture to address market price transparency, distribution friction, and information gaps. Built in Figma with product transactions, market pricing, weather updates, maps, and a user dashboard.',
+          gym_title: 'Mobile App UI Design — Fitness & Gym',
+          gym_desc: 'In-progress UI/UX project creating a mobile prototype for gym activities. Explores layout composition, visual hierarchy, and information architecture for clear, intuitive navigation across screens in Figma.',
+          dash_title: 'Dashboard UI (On Going)',
+          dash_desc: 'Dashboard prototype in development focusing on wireframes, user flows, and interface concept testing for monitoring distribution ecosystems.',
+          btn_figma: 'View Figma Prototype &rarr;',
+          comp_label: 'Achievements & Research',
+          comp_title: 'Competition Projects',
+          essay_title: 'National Essay Competition',
+          essay_desc: 'Paper titled <em>"Economic Transformation as a Direction for National Development Policy through Strengthening Creative and Digital Economies Based on Creativity and Innovation"</em>.',
+          pkm_title: 'PKM-GFT Project',
+          pkm_desc: 'Student Creativity Program in Written Futuristic Ideas (PKM-GFT), focusing on long-term innovative concepts and forward-looking solutions.',
+          kai_title: 'KAI Innovation Competition',
+          kai_desc: 'Team business plan competition representing the university, focused on business model design and inclusive, smart transportation innovations.',
+          tdc_title: 'Business Plan Competition (TDC)',
+          tdc_desc: 'Participated in the Business Plan Competition organized by TDC by developing business model strategies and feasibility analysis.',
+          train_label: 'Training & Documentation',
+          train_title: 'Training Project — Microsoft Elevate',
+          train_tag: 'OFFLINE WORKSHOP TRAINING #2',
+          train_desc: 'Hands-on offline workshop training #2 with Microsoft Elevate focusing on practical digital technology adoption, productivity, and tech-enabled solutions for business and analysis.',
+          video_caption: 'Video Documentation (YouTube)',
+          btn_youtube: 'Watch on YouTube &rarr;',
+          exp_label: 'Track Record & Contributions',
+          exp_title: 'Work, Organizations & Activities',
+          exp1_title: 'Part-Time Instructor – PT. Ame Art Education',
+          exp1_desc: 'Taught graphic design and served as an academic instructor for the Presenter Club, strengthening public speaking, structured delivery, and professional instruction.',
+          exp2_desc: 'Active member of the Material and Development division and Head of Media & Design in 2025, developing leadership, communication, and visual content management.',
+          exp3_desc: 'Active participant in UKM Growpreneur, focusing on entrepreneurship, creative business planning, and cross-team work programs.',
+          exp4_title: 'Dicoding Indonesia Community',
+          exp4_desc: 'Engaged in the Dicoding Indonesia tech learning ecosystem to deepen knowledge in digital technology, product development, and industry networking.',
+          exp5_title: 'Campus Volunteer',
+          exp5_desc: 'Volunteered across campus initiatives, building interpersonal communication, adaptability in fast-paced environments, and teamwork.',
+          exp6_title: 'Campus Event Committees',
+          exp6_desc: 'Served on committees for various campus events, developing cross-division coordination, operational planning, and execution.',
+          skills_label: 'Core Competencies',
+          skills_title: 'Skills & Tools',
+          skills_group_title: 'Skills',
+          tools_group_title: 'Tools',
+          skill_data_analysis: 'Data Analysis',
+          skill_ops: 'Operations Management',
+          contact_label: "Let's Connect",
+          contact_title: 'Contact',
+          contact_desc: 'Open to UI/UX projects, business analysis discussions, research collaborations, and internship opportunities.',
+          footer_text: '&copy; 2026 Maria Goreti Godelivacang. All rights reserved.',
+          close_aria: 'Close preview'
+        }
+      };
+
+      const langButtons = document.querySelectorAll('.lang-btn');
+      const i18nElements = document.querySelectorAll('[data-i18n]');
       const modal = document.getElementById('lightboxModal');
       const modalImg = document.getElementById('lightboxImg');
       const modalCaption = document.getElementById('lightboxCaption');
       const closeBtn = document.getElementById('lightboxClose');
       const triggers = document.querySelectorAll('.lightbox-trigger');
 
+      let currentLang = localStorage.getItem('portfolio_lang') || 'id';
+      if (!translations[currentLang]) currentLang = 'id';
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        localStorage.setItem('portfolio_lang', lang);
+        document.documentElement.lang = lang;
+
+        const dict = translations[lang];
+        document.title = dict.page_title;
+
+        i18nElements.forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) {
+            el.innerHTML = dict[key];
+          }
+        });
+
+        triggers.forEach((img) => {
+          const altText = img.getAttribute(`data-alt-${lang}`) || img.getAttribute('alt') || '';
+          img.setAttribute('alt', altText);
+        });
+
+        closeBtn.setAttribute('aria-label', dict.close_aria);
+
+        if (modal.classList.contains('active') && modalImg.dataset.activeTrigger) {
+          const activeImg = document.querySelector(`[src="${modalImg.dataset.activeTrigger}"]`);
+          if (activeImg) {
+            modalCaption.textContent = activeImg.getAttribute('alt') || '';
+          }
+        }
+
+        langButtons.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+      }
+
+      langButtons.forEach((btn) => {
+        btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+      });
+
       function openLightbox(imgEl) {
-        modalImg.src = imgEl.getAttribute('src');
-        modalImg.alt = imgEl.getAttribute('alt') || 'Gambar Portofolio';
+        const src = imgEl.getAttribute('src');
+        modalImg.src = src;
+        modalImg.dataset.activeTrigger = src;
+        modalImg.alt = imgEl.getAttribute('alt') || 'Portfolio Image';
         modalCaption.textContent = imgEl.getAttribute('alt') || '';
         modal.classList.add('active');
         document.body.style.overflow = 'hidden';
@@ -927,6 +1156,7 @@
       function closeLightbox() {
         modal.classList.remove('active');
         document.body.style.overflow = '';
+        delete modalImg.dataset.activeTrigger;
         setTimeout(() => {
           if (!modal.classList.contains('active')) {
             modalImg.src = '';
@@ -951,6 +1181,8 @@
           closeLightbox();
         }
       });
+
+      applyLanguage(currentLang);
     })();
   </script>
 
